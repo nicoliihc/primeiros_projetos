@@ -6,17 +6,30 @@ public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
 
-        int inf40 = 0;
+        int cultura1 = 0;
+        int cultura2 = 0;
+        int cultura3 = 0;
 
-        double[]sensor  = new double[8];
+        int [][] produção = new int[4][3];
+        System.out.println("\n--- Produção Agrícola por Mês e Cultura ---\n");
 
-        for(int i = 0; i < sensor.length; i++) {
-            System.out.println("Registre a umidade do solo da Área " + (i +1) + ":");
-            sensor[i] = entrada.nextDouble();
-            if (sensor[i] < 40.0){
-                inf40++;
+        for (int i = 0; i < produção.length; i++) {
+            for (int j = 0; j < produção[i].length; j++) {
+                System.out.print("Registre a produção do Mês " + (i + 1) + " e Cultura " + (j + 1) + ": ");
+                produção[i][j] = entrada.nextInt();
             }
         }
-        System.out.println("\n" + (inf40) + " área(s) possuem umidade inferior a 40%");
+
+        for (int i = 0; i < produção.length; i++) {
+            cultura1 += produção[i][0];
+            cultura2 += produção[i][1];
+            cultura3 += produção[i][2];
+        }
+
+        System.out.println("\n--- Produção Total de cada Cultura ---");
+        System.out.println("Cultura 1: " + cultura1);
+        System.out.println("Cultura 2: " + cultura2);
+        System.out.println("Cultura 3: " + cultura3);
+
     }
 }

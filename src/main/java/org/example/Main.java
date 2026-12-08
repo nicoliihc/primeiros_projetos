@@ -6,30 +6,40 @@ public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
 
-        int cultura1 = 0;
-        int cultura2 = 0;
-        int cultura3 = 0;
+        double area1 = 0.0;
+        double area2 = 0.0;
+        double area3 = 0.0;
+        double area4 = 0.0;
 
-        int [][] produção = new int[4][3];
-        System.out.println("\n--- Produção Agrícola por Mês e Cultura ---\n");
+        double [][] quantidade_chuva = new double[7][4];
+        System.out.println("\n--- Monitoramento de Chuvas ---\n");
 
-        for (int i = 0; i < produção.length; i++) {
-            for (int j = 0; j < produção[i].length; j++) {
-                System.out.print("Registre a produção do Mês " + (i + 1) + " e Cultura " + (j + 1) + ": ");
-                produção[i][j] = entrada.nextInt();
+        for (int i = 0; i < quantidade_chuva.length; i++) {
+            for (int j = 0; j < quantidade_chuva[i].length; j++) {
+                System.out.print("Registre a quantidade de chuva do dia " + (i + 1) + " na Àrea " + (j + 1) + ": ");
+                quantidade_chuva[i][j] = entrada.nextInt();
             }
         }
 
-        for (int i = 0; i < produção.length; i++) {
-            cultura1 += produção[i][0];
-            cultura2 += produção[i][1];
-            cultura3 += produção[i][2];
+        for (int i = 0; i < quantidade_chuva.length; i++) {
+            for (int j = 0; j < quantidade_chuva[i].length; j++) {
+                if(j == 0){
+                    area1 += quantidade_chuva[i][j];
+                } else if (j == 1) {
+                    area2 += quantidade_chuva[i][j];
+                } else if (j == 2) {
+                    area3 += quantidade_chuva[i][j];
+                }else {
+                    area4 += quantidade_chuva[i][j];
+                }
+            }
         }
 
-        System.out.println("\n--- Produção Total de cada Cultura ---");
-        System.out.println("Cultura 1: " + cultura1);
-        System.out.println("Cultura 2: " + cultura2);
-        System.out.println("Cultura 3: " + cultura3);
+        System.out.println("\n--- Quantidade Total de Chuva por Àrea ---");
+        System.out.println("Àrea 1: " + area1);
+        System.out.println("Àrea 2: " + area2);
+        System.out.println("Àrea 3: " + area3);
+        System.out.println("Àrea 4: " + area4);
 
     }
 }

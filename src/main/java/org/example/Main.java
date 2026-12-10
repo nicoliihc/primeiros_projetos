@@ -3,18 +3,20 @@ package org.example;
 public class Main {
     static void main() {
 
-        int soma_vetor = 0;
+        int maior_valor = 0;
         int [] vetor = new int[5];
-        vetor[0] = 10;
-        vetor[1] = 20;
-        vetor[2] = 30;
-        vetor[3] = 40;
-        vetor[4] = 50;
+        vetor[0] = 12;
+        vetor[1] = 45;
+        vetor[2] = 8;
+        vetor[3] = 90;
+        vetor[4] = 23;
 
         for (int i = 0; i < vetor.length; i++) {
-           soma_vetor += vetor[i];
+           if (vetor[i] > maior_valor){
+               maior_valor = vetor[i];
+           }
         }
 
-        System.out.println("\nSoma dos elementos dos vetores: " + soma_vetor);
+        System.out.println("\nMaior valor: " + maior_valor);
     }
 }

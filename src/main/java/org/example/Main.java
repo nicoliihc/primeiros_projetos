@@ -5,7 +5,7 @@ public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
 
-        int soma = 0;
+        int maior_valor = 0;
 
         int [][] numeros = new int[3][3];
 
@@ -15,9 +15,12 @@ public class Main {
             for (int j = 0; j < numeros[i].length; j++){
                 System.out.println("Digite um valor para [" + (i+1) + "][" + (j+1) + "]:");
                 numeros[i][j] = entrada.nextInt();
-                soma += numeros[i][j];
+
+                if (numeros[i][j] > maior_valor){
+                    maior_valor = numeros[i][j];
+                }
             }
         }
-        System.out.println("\nSoma dos elementos: " + soma);
+        System.out.println("\nO maior valor digitado é: " + maior_valor);
     }
 }

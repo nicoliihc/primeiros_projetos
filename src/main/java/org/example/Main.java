@@ -3,21 +3,15 @@ package org.example;
 public class Main {
     static void main() {
 
-        int numero_par = 0;
-        int [] vetor = new int[6];
-        vetor[0] = 4;
-        vetor[1] = 7;
-        vetor[2] = 8;
-        vetor[3] = 11;
-        vetor[4] = 16;
-        vetor[5] = 20;
+        int [] vetor = new int[5];
+        vetor[0] = 1;
+        vetor[1] = 2;
+        vetor[2] = 3;
+        vetor[3] = 4;
+        vetor[4] = 5;
 
-        for (int i = 0; i < vetor.length; i++) {
-           if (vetor[i] % 2 == 0){
-               numero_par++;
-           }
+        for (int i = vetor.length - 1; i >= 0; i--) {
+            System.out.println(vetor[i]);
         }
-
-        System.out.println("\nQuanidade de elementos que são pares: " + numero_par);
     }
 }

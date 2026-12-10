@@ -1,20 +1,23 @@
 package org.example;
+import java.util.Scanner;
 
 public class Main {
     static void main() {
+        Scanner entrada = new Scanner(System.in);
 
         int soma = 0;
 
-        int [] vetor = new int[5];
-        vetor[0] = 8;
-        vetor[1] = 7;
-        vetor[2] = 9;
-        vetor[3] = 10;
-        vetor[4] = 6;
+        int [][] numeros = new int[3][3];
 
-        for (int i = 0; i < vetor.length; i++) {
-            soma += vetor[i];
+        System.out.println(" ");
+
+        for (int i = 0; i < numeros.length; i++) {
+            for (int j = 0; j < numeros[i].length; j++){
+                System.out.println("Digite um valor para [" + (i+1) + "][" + (j+1) + "]:");
+                numeros[i][j] = entrada.nextInt();
+                soma += numeros[i][j];
+            }
         }
-        System.out.println("\nSoma dos elementos: " + soma + "\nMédia dos elementos: " + (soma/5));
+        System.out.println("\nSoma dos elementos: " + soma);
     }
 }

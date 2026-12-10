@@ -3,15 +3,18 @@ package org.example;
 public class Main {
     static void main() {
 
-        int [] vetor = new int[5];
-        vetor[0] = 1;
-        vetor[1] = 2;
-        vetor[2] = 3;
-        vetor[3] = 4;
-        vetor[4] = 5;
+        int soma = 0;
 
-        for (int i = vetor.length - 1; i >= 0; i--) {
-            System.out.println(vetor[i]);
+        int [] vetor = new int[5];
+        vetor[0] = 8;
+        vetor[1] = 7;
+        vetor[2] = 9;
+        vetor[3] = 10;
+        vetor[4] = 6;
+
+        for (int i = 0; i < vetor.length; i++) {
+            soma += vetor[i];
         }
+        System.out.println("\nSoma dos elementos: " + soma + "\nMédia dos elementos: " + (soma/5));
     }
 }

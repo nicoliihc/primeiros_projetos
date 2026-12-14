@@ -4,20 +4,19 @@ import java.util.Scanner;
 
 public class Main {
     static void main() {
-        calcularFatorial();
+        calcularPotencia();
     }
 
-    public static void calcularFatorial() {
+    public static void calcularPotencia() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("\nDigite um número inteiro positivo:  ");
-        int numero = entrada.nextInt();
+        System.out.println("\nDigite um número para ser a base:  ");
+        int base = entrada.nextInt();
 
-        long fatorial = 1;
-        while (numero > 1) {
-            fatorial *= numero;
-            numero--;
-        }
 
-        System.out.println("Resultado: " + fatorial);
+        System.out.println("Digite um número para ser o expoente:  ");
+        int expoente = entrada.nextInt();
+
+
+        System.out.println("Resultado: " + (Math.pow(base, expoente)));
     }
 }

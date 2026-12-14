@@ -3,23 +3,23 @@ import java.util.Scanner;
 
 public class Main {
     static void main() {
-        calcularMedia();
+        verificarPar();
     }
 
-    public static void calcularMedia() {
+    public static void verificarPar() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("\nInforme a primeira nota: ");
-        double n1 = entrada.nextDouble();
+        boolean resposta;
+
+        System.out.println("Digite um número inteiro:  ");
+        int numero = entrada.nextInt();
 
 
-        System.out.println("Informe a segunda nota: ");
-        double n2 = entrada.nextDouble();
-
-
-        System.out.println("Informe a terceira nota: ");
-        double n3 = entrada.nextDouble();
-
-
-        System.out.println("A média das notas é: " + ((n1 + n2 + n3)/3) );
+        if (numero % 2 == 0){
+            resposta = true;
+            System.out.println(resposta);
+        }else{
+            resposta = false;
+            System.out.println(resposta);
+        }
     }
 }

@@ -13,11 +13,14 @@ public class Main {
             System.out.println("O arquivo existe. Iniciado a leitura...");
             try(BufferedReader arquivoBuffer = new BufferedReader(new FileReader(arquivo))){
                 String linha;
-                int registros = 0;
                 while((linha = arquivoBuffer.readLine())!= null){
-                    registros++;
+                    String[] dados = linha.split(",");
+                    String host = dados[0];
+                    String sistema = dados[2];
+                    if (sistema.equalsIgnoreCase("Linux")) {
+                        System.out.println("Host com Linux: " + host);
+                    }
                 }
-                System.out.println("Total de registros: " + (registros-1));
                 arquivoBuffer.close();
             }catch(IOException erro){
                 System.out.println("Erro na leitura do arquivo"+erro.getMessage());
@@ -27,4 +30,5 @@ public class Main {
         }
     }
 }
+
 

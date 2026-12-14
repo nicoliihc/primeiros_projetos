@@ -13,13 +13,11 @@ public class Main {
             System.out.println("O arquivo existe. Iniciado a leitura...");
             try(BufferedReader arquivoBuffer = new BufferedReader(new FileReader(arquivo))){
                 String linha;
+                int registros = 0;
                 while((linha = arquivoBuffer.readLine())!= null){
-                    String[] dados = linha.split(",");
-                    String host = dados[0];
-                    for(String dado:dados){
-                        System.out.println(host + "|");
-                    }
+                    registros++;
                 }
+                System.out.println("Total de registros: " + (registros-1));
                 arquivoBuffer.close();
             }catch(IOException erro){
                 System.out.println("Erro na leitura do arquivo"+erro.getMessage());
@@ -29,3 +27,4 @@ public class Main {
         }
     }
 }
+

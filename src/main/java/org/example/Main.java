@@ -4,19 +4,18 @@ import java.util.Scanner;
 
 public class Main {
     static void main() {
-        calcularPotencia();
+        calcularIMC();
     }
 
-    public static void calcularPotencia() {
+    public static void  calcularIMC() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("\nDigite um número para ser a base:  ");
-        int base = entrada.nextInt();
+        System.out.println("Informe o seu peso (kg):  ");
+        double peso = entrada.nextDouble();
 
+        System.out.println("Informe a sua altura (m):  ");
+        double altura = entrada.nextDouble();
 
-        System.out.println("Digite um número para ser o expoente:  ");
-        int expoente = entrada.nextInt();
-
-
-        System.out.println("Resultado: " + (Math.pow(base, expoente)));
+        System.out.println("O valor do seu IMC é: " + (peso/(altura*altura)) );
     }
 }
+

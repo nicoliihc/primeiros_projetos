@@ -3,13 +3,23 @@ import java.util.Scanner;
 
 public class Main {
     static void main() {
-        converterCelsiusParaFahrenheit();
+        calcularMedia();
     }
 
-    public static void converterCelsiusParaFahrenheit() {
+    public static void calcularMedia() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Informe um valor em Graus Celsius: ");
-        double c = entrada.nextDouble();
-        System.out.println("Graus em Fahrenheit: " + (c * 1.8 + 32) + "°F");
+        System.out.println("\nInforme a primeira nota: ");
+        double n1 = entrada.nextDouble();
+
+
+        System.out.println("Informe a segunda nota: ");
+        double n2 = entrada.nextDouble();
+
+
+        System.out.println("Informe a terceira nota: ");
+        double n3 = entrada.nextDouble();
+
+
+        System.out.println("A média das notas é: " + ((n1 + n2 + n3)/3) );
     }
 }

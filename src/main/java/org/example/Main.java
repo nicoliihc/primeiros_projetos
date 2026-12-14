@@ -10,6 +10,9 @@ public class Main {
             String linha = leitor.readLine();
             escritor.write(linha + ", CRITICIDADE, STATUS");
             escritor.newLine();
+            int windows = 0;
+            int linux = 0;
+            int macos = 0;
 
             while((linha = leitor.readLine()) != null ){
                 String [] dados = linha.split(",");
@@ -22,6 +25,7 @@ public class Main {
 
                 if(so.contains("Linux")){
                     criticidade = "Alta";
+                    linux++;
                 } else {
                     criticidade = "Baixa";
                 }
@@ -31,8 +35,13 @@ public class Main {
                 }
                 else if (so.contains("Windows")){
                     status = ", Online";
+                    windows++;
                 }else{
                     status = "";
+                }
+
+                if(so.contains("MacOS")){
+                    macos++;
                 }
 
                 escritor.write(host + ", " +
@@ -45,9 +54,10 @@ public class Main {
             leitor.close();
             escritor.close();
 
-
             System.out.println("O Relatório foi Gerado com Sucesso!!");
-
+            System.out.println("Quantidade de Host's com Linux: " + linux);
+            System.out.println("Quantidade de Host's com Windows: " + windows);
+            System.out.println("Quantidade de Host's com MacOS: " + macos);
 
         } catch (IOException e) {
             System.out.println("Erro: "+ e.getMessage());

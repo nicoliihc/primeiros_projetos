@@ -10,7 +10,7 @@ public class Main {
             BufferedWriter escritor = new BufferedWriter(new FileWriter("C:/Users/61020959878/Desktop/relatorio.csv"));
 
             String linha = leitor.readLine();
-            escritor.write(linha + ", CRITICIDADE, STATUS, DATA_AUDITORIA");
+            escritor.write(linha + ", CRITICIDADE, STATUS, DATA_AUDITORIA, RISCO");
             escritor.newLine();
 
             while((linha = leitor.readLine()) != null ){
@@ -21,11 +21,14 @@ public class Main {
 
                 String status;
                 String criticidade;
+                int risco = 0;
 
                 if(so.contains("Linux")){
                     criticidade = "Alta";
+                    risco = 10;
                 } else {
                     criticidade = "Baixa";
+                    risco = 1;
                 }
 
                 if(so.contains("Linux")){
@@ -41,16 +44,15 @@ public class Main {
                         ip + ", " +
                         so + ", " +
                         criticidade +
-                        status + ", " + data);
+                        status + ", " +
+                        data + ", " +
+                        risco);
                 escritor.newLine();
             }
             leitor.close();
             escritor.close();
 
             System.out.println("O Relatório foi Gerado com Sucesso!!");
-
-
-
 
         } catch (IOException e) {
             System.out.println("Erro: "+ e.getMessage());

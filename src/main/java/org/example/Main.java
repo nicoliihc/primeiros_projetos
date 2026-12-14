@@ -1,21 +1,31 @@
 package org.example;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.*;
 
-import java.util.Scanner;
 
 public class Main {
-    static void main() {
-        calcularIMC();
-    }
-
-    public static void  calcularIMC() {
-        Scanner entrada = new Scanner(System.in);
-        System.out.println("Informe o seu peso (kg):  ");
-        double peso = entrada.nextDouble();
-
-        System.out.println("Informe a sua altura (m):  ");
-        double altura = entrada.nextDouble();
-
-        System.out.println("O valor do seu IMC é: " + (peso/(altura*altura)) );
+    static void main(String[] args) {
+        String caminhoArquivo = "C://Users//61020959878//Downloads//ativos.csv/";
+        File arquivo = new File(caminhoArquivo);
+        if(arquivo.exists()){
+            System.out.println("O arquivo existe. Iniciado a leitura...");
+            try(BufferedReader arquivoBuffer = new BufferedReader(new FileReader(arquivo))){
+                String linha;
+                while((linha = arquivoBuffer.readLine())!= null){
+                    String[] dados = linha.split(",");
+                    String host = dados[0];
+                    for(String dado:dados){
+                        System.out.println(host + "|");
+                    }
+                }
+                arquivoBuffer.close();
+            }catch(IOException erro){
+                System.out.println("Erro na leitura do arquivo"+erro.getMessage());
+            }
+        }else{
+            System.out.println("O arquivo não existe.");
+        }
     }
 }
-

@@ -15,10 +15,10 @@ public class Main {
                 String linha;
                 while((linha = arquivoBuffer.readLine())!= null){
                     String[] dados = linha.split(",");
-                    String host = dados[0];
                     String sistema = dados[2];
-                    if (sistema.equalsIgnoreCase("Linux")) {
-                        System.out.println("Host com Linux: " + host);
+                    String ip = dados[1];
+                    if (sistema.equalsIgnoreCase("Windows")) {
+                        System.out.println("IPs de Windows: " + ip);
                     }
                 }
                 arquivoBuffer.close();

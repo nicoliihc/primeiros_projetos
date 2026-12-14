@@ -1,14 +1,16 @@
 package org.example;
+import java.time.LocalDate;
 import java.io.*;
 
 public class Main {
     static void main() {
+        LocalDate data = LocalDate.now();
         try {
             BufferedReader leitor = new BufferedReader(new FileReader("C:/Users/61020959878/Downloads/ativos.csv"));
             BufferedWriter escritor = new BufferedWriter(new FileWriter("C:/Users/61020959878/Desktop/relatorio.csv"));
 
             String linha = leitor.readLine();
-            escritor.write(linha + ", CRITICIDADE, STATUS");
+            escritor.write(linha + ", CRITICIDADE, STATUS, DATA_AUDITORIA");
             escritor.newLine();
 
             while((linha = leitor.readLine()) != null ){
@@ -35,19 +37,20 @@ public class Main {
                     status = "";
                 }
 
-                if(criticidade.contains("Alta")){
-                    escritor.write(host + ", " +
-                            ip + ", " +
-                            so + ", " +
-                            criticidade +
-                            status);
-                    escritor.newLine();
-                }
+                escritor.write(host + ", " +
+                        ip + ", " +
+                        so + ", " +
+                        criticidade +
+                        status + ", " + data);
+                escritor.newLine();
             }
             leitor.close();
             escritor.close();
 
             System.out.println("O Relatório foi Gerado com Sucesso!!");
+
+
+
 
         } catch (IOException e) {
             System.out.println("Erro: "+ e.getMessage());
